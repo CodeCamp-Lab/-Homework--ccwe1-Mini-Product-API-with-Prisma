@@ -1,0 +1,76 @@
+@BASE_URL = http://localhost:3000
+
+### ==================== CATEGORIES API ====================
+
+### Create Category 1 (Electronics)
+POST {{BASE_URL}}/categories
+Content-Type: application/json
+
+{
+  "name": "Electronics"
+}
+
+### Create Category 2 (Books)
+POST {{BASE_URL}}/categories
+Content-Type: application/json
+
+{
+  "name": "Books"
+}
+
+### Get All Categories
+GET {{BASE_URL}}/categories
+
+
+### ==================== PRODUCTS API ====================
+
+### Create Product 1 (Laptop in Electronics categoryId: 1)
+POST {{BASE_URL}}/products
+Content-Type: application/json
+
+{
+  "name": "MacBook Pro M3",
+  "description": "High performance laptop with M3 chip",
+  "price": 69900,
+  "stock": 10,
+  "categoryId": 1
+}
+
+### Create Product 2 (Novel in Books categoryId: 2)
+POST {{BASE_URL}}/products
+Content-Type: application/json
+
+{
+  "name": "The Lord of the Rings",
+  "description": "Epic fantasy novel by J.R.R. Tolkien",
+  "price": 450,
+  "stock": 50,
+  "categoryId": 2
+}
+
+### Create Product 3 (Smartphone in Electronics categoryId: 1)
+POST {{BASE_URL}}/products
+Content-Type: application/json
+
+{
+  "name": "iPhone 15 Pro",
+  "description": "Apple iPhone 15 Pro 256GB",
+  "price": 41900,
+  "stock": 15,
+  "categoryId": 1
+}
+
+### Get All Products
+GET {{BASE_URL}}/products
+
+### Search Products by Name (e.g. contains 'pro')
+GET {{BASE_URL}}/products/search?q=pro
+
+### Search Products by Name (e.g. contains 'lord')
+GET {{BASE_URL}}/products/search?q=lord
+
+### Get Products by Category ID (e.g. Category 1: Electronics)
+GET {{BASE_URL}}/products/by-category/1
+
+### Get Products by Category ID (e.g. Category 2: Books)
+GET {{BASE_URL}}/products/by-category/2
